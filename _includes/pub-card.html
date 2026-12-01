@@ -1,32 +1,37 @@
 {% comment %}
-  Renders one publication from _data/publications.yml using the homepage
-  "showcase" card markup. Usage: {% include pub-card.html paper=p %}
+  Renders one publication from _data/publications.yml.
+  Layout follows suihangke.github.io: preview figure on the left, text on the
+  right (title, authors, venue, research tags, links). Papers without a
+  `preview` image use the full width.
+  Usage: {% include pub-card.html paper=p %}
 {% endcomment %}
 {% assign p = include.paper %}
 {% assign me = site.data.publications.self_names %}
-<div class="showcase-item">
-  <span class="showcase-badge badge-{{ p.type | default: 'conference' }}">{{ p.badge }}</span>
+{% assign main_link = p.links | first %}
+<div class="showcase-item pub-item{% if p.preview %} has-media{% endif %}">
+  {% if p.preview %}
+  <a class="showcase-media" href="{{ main_link.url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ '/images/publications/' | append: p.preview | relative_url }}" alt="" loading="lazy">
+  </a>
+  {% endif %}
   <div class="showcase-content">
     <div class="showcase-title">{{ p.title }}</div>
-    {% if p.tags %}
-    <div class="showcase-tags">
-      {% for t in p.tags %}<span class="meta-tag">{{ t }}</span>{% endfor %}
-    </div>
-    {% endif %}
     <div class="showcase-authors">
       {%- for a in p.authors -%}
         {%- if me contains a -%}<strong>{{ a }}</strong>{%- else -%}{{ a }}{%- endif -%}
         {%- unless forloop.last -%}, {% endunless -%}
       {%- endfor -%}
     </div>
-    <div class="showcase-venue"><em>{{ p.venue }}</em></div>
+    <div class="showcase-venue"><strong class="venue-short">{{ p.badge }}</strong><span class="venue-sep">&middot;</span><em>{{ p.venue }}</em></div>
+    {% if p.tags %}
+    <div class="pub-tags">
+      {% for t in p.tags %}<span class="pub-tag">{{ t }}</span>{% endfor %}
+    </div>
+    {% endif %}
     {% if p.links %}
     <div class="showcase-links">
-      {% for l in p.links %}<a class="showcase-btn" href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
+      {% for l in p.links %}<a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}
     </div>
     {% endif %}
   </div>
-  {% if p.preview %}
-  <img class="showcase-preview" src="{{ '/images/publications/' | append: p.preview | relative_url }}" alt="" loading="lazy">
-  {% endif %}
 </div>
