@@ -28,10 +28,13 @@ body.home-clean-blue .pub-item.has-media {
   align-items: start;
   column-gap: 1.4rem;
   display: grid;
-  grid-template-columns: 260px minmax(0, 1fr);
+  /* preview takes a fixed share of the card; text gets the rest */
+  grid-template-columns: 30% minmax(0, 1fr);
 }
 
+/* Fixed 16:10 frame; any figure is scaled to fit inside it (never cropped) */
 body.home-clean-blue .showcase-media {
+  aspect-ratio: 16 / 10;
   background: #fff;
   border: 1px solid #f0dcdc;
   border-radius: 6px;
@@ -46,7 +49,8 @@ body.home-clean-blue .page__content a.showcase-media {
 
 body.home-clean-blue .showcase-media img {
   display: block;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
   width: 100%;
 }
 
@@ -135,6 +139,30 @@ body.home-clean-blue .page__content .pub-item .showcase-links a:hover {
   }
 }
 
+/* White card around the profile (photo, name, contact links) */
+body.home-clean-blue .sidebar > [itemtype="http://schema.org/Person"] {
+  background: #ffffff;
+  border: 1px solid #f0dcdc;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(110, 16, 16, 0.06), 0 6px 18px rgba(110, 16, 16, 0.05);
+  padding: 1.25rem 1.1rem 0.9rem;
+}
+
+body.home-clean-blue .sidebar .author__avatar,
+body.home-clean-blue .sidebar .author__content {
+  text-align: center;
+}
+
+body.home-clean-blue .sidebar .author__avatar img {
+  margin: 0 auto;
+}
+
+body.home-clean-blue .sidebar .author__urls-wrapper {
+  border-top: 1px solid #f5e6e6;
+  margin-top: 0.6rem;
+  padding-top: 0.6rem;
+}
+
 body.home-clean-blue .sidebar .author__name {
   color: #b31b1b;
   font-size: 1.25rem;
@@ -206,12 +234,7 @@ body.home-clean-blue .news-date {
 
 @media (max-width: 740px) {
   body.home-clean-blue .pub-item.has-media {
-    grid-template-columns: 1fr;
-    row-gap: 0.6rem;
-  }
-
-  body.home-clean-blue .showcase-media {
-    max-width: 420px;
+    column-gap: 0.8rem;
   }
 
   body.home-clean-blue .news-list li {
