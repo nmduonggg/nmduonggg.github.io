@@ -5,9 +5,9 @@
 
 /* Research-interest chip not in the upstream palette */
 body.home-clean-blue .topic-trust {
-  background: #ffeaea;
-  border-color: #fcbab9;
-  color: #981c21;
+  background: #eaf4ff;
+  border-color: #b9dafc;
+  color: #1c5f98;
 }
 
 body.home-clean-blue .badge-journal {
@@ -36,7 +36,7 @@ body.home-clean-blue .pub-item.has-media {
 body.home-clean-blue .showcase-media {
   aspect-ratio: 16 / 10;
   background: #fff;
-  border: 1px solid #f0dcdc;
+  border: 1px solid #dfe9f5;
   border-radius: 6px;
   display: block;
   margin-top: 0.2rem;
@@ -63,13 +63,13 @@ body.home-clean-blue .pub-item .showcase-venue {
 }
 
 body.home-clean-blue .venue-short {
-  color: #b31b1b;
+  color: #1f4f82;
   font-style: normal;
   font-weight: 700;
 }
 
 body.home-clean-blue .venue-sep {
-  color: #c9a5a5;
+  color: #a5b8c9;
   margin: 0 0.4rem;
 }
 
@@ -81,9 +81,9 @@ body.home-clean-blue .pub-tags {
 }
 
 body.home-clean-blue .pub-tag {
-  background: rgba(179, 27, 27, 0.08);
+  background: rgba(29, 112, 184, 0.08);
   border-radius: 999px;
-  color: #8f1d1d;
+  color: #1c5f98;
   font-family: "Crimson Text", "Times New Roman", serif;
   font-size: 0.88rem;
   font-weight: 500;
@@ -99,8 +99,8 @@ body.home-clean-blue .pub-item .showcase-links {
 }
 
 body.home-clean-blue .page__content .pub-item .showcase-links a {
-  border-bottom: 1px solid rgba(179, 27, 27, 0.35);
-  color: #b31b1b;
+  border-bottom: 1px solid rgba(29, 112, 184, 0.35);
+  color: #1d70b8;
   display: inline-block;
   font-size: 0.74rem;
   font-weight: 600;
@@ -114,7 +114,7 @@ body.home-clean-blue .page__content .pub-item .showcase-links a {
 
 body.home-clean-blue .page__content .pub-item .showcase-links a:hover {
   border-bottom-color: currentColor;
-  color: #8a1414;
+  color: #155a97;
 }
 
 /* --------------------------------------------------------------------------
@@ -142,9 +142,9 @@ body.home-clean-blue .page__content .pub-item .showcase-links a:hover {
 /* White card around the profile (photo, name, contact links) */
 body.home-clean-blue .sidebar > [itemtype="http://schema.org/Person"] {
   background: #ffffff;
-  border: 1px solid #f0dcdc;
+  border: 1px solid #d6e8fb;
   border-radius: 8px;
-  box-shadow: 0 1px 3px rgba(110, 16, 16, 0.06), 0 6px 18px rgba(110, 16, 16, 0.05);
+  box-shadow: 0 1px 3px rgba(23, 63, 103, 0.06), 0 6px 18px rgba(23, 63, 103, 0.05);
   padding: 1.25rem 1.1rem 0.9rem;
 }
 
@@ -158,13 +158,13 @@ body.home-clean-blue .sidebar .author__avatar img {
 }
 
 body.home-clean-blue .sidebar .author__urls-wrapper {
-  border-top: 1px solid #f5e6e6;
+  border-top: 1px solid #e3eef9;
   margin-top: 0.6rem;
   padding-top: 0.6rem;
 }
 
 body.home-clean-blue .sidebar .author__name {
-  color: #b31b1b;
+  color: #1f4f82;
   font-size: 1.25rem;
   font-weight: 700;
   margin-top: 0.6rem;
@@ -197,7 +197,7 @@ body.home-clean-blue .more-pubs {
 }
 
 body.home-clean-blue .more-pubs > summary {
-  color: #b31b1b;
+  color: #1f4f82;
   cursor: pointer;
   font-weight: 700;
   margin-bottom: 0.4rem;
@@ -205,8 +205,8 @@ body.home-clean-blue .more-pubs > summary {
 
 /* News list */
 body.home-clean-blue .news-list {
-  background: #fff7f7;
-  border: 1px solid #fbd6d6;
+  background: #f7fbff;
+  border: 1px solid #d6e8fb;
   border-radius: 4px;
   max-height: 260px;
   overflow-y: auto;
@@ -227,7 +227,7 @@ body.home-clean-blue .news-list li {
 }
 
 body.home-clean-blue .news-date {
-  color: #925557;
+  color: #557692;
   flex: 0 0 4.8rem;
   font-weight: 600;
 }
@@ -247,193 +247,3 @@ body.home-clean-blue .news-date {
     flex: none;
   }
 }
-
-/* ==========================================================================
-   Cornell red palette (accent #b31b1b)
-   Overrides the colors of the upstream blue homepage theme in
-   assets/css/main.scss, rule for rule. Delete this block to go back to blue.
-   ========================================================================== */
-
-body.home-clean-blue {
-  background: linear-gradient(180deg, #fff7f7 0%, #fff2f2 100%);
-}
-
-body.home-clean-blue .masthead {
-  background: #fff7f7;
-  border-bottom: 1px solid #ffdedc;
-}
-
-body.home-clean-blue .masthead__inner-wrap,
-body.home-clean-blue .masthead__menu,
-body.home-clean-blue .greedy-nav,
-body.home-clean-blue .greedy-nav .visible-links {
-  background: #fff7f7;
-}
-
-body.home-clean-blue .page__content h2,
-body.home-clean-blue .page__content h3 {
-  color: #b31b1b;
-}
-
-body.home-clean-blue .page__content p,
-body.home-clean-blue .page__content li,
-body.home-clean-blue .page__content em {
-  color: #503f3f;
-}
-
-body.home-clean-blue .page__content a {
-  color: #b31b1b;
-  text-decoration-color: #ef9b9d;
-}
-
-body.home-clean-blue .page__content a:hover {
-  color: #8a1414;
-}
-
-body.home-clean-blue .masthead__menu-item--lg a {
-  color: #b31b1b;
-}
-
-body.home-clean-blue .masthead__menu-item a {
-  color: #962c2d;
-}
-
-body.home-clean-blue .masthead__menu-item a:hover {
-  background: #ffebeb;
-  border-color: #f8c2c3;
-  color: #821717;
-}
-
-body.home-clean-blue .topic-mm {
-  background: #ffeaea;
-  border-color: #fcbab9;
-  color: #981c21;
-}
-
-body.home-clean-blue .topic-gen {
-  background: #fff4ee;
-  border-color: #ffdecc;
-  color: #9e643f;
-}
-
-body.home-clean-blue .topic-health {
-  background: #f9ebf4;
-  border-color: #e8bfdd;
-  color: #6d1e4b;
-}
-
-body.home-clean-blue .page__content code {
-  background: #ffe8e8;
-  border: 1px solid #fbb6b6;
-  color: #991c20;
-}
-
-body.home-clean-blue .page__content blockquote {
-  background: #fff5f4;
-  border-left: 4px solid #ee7879;
-}
-
-body.home-clean-blue .page__content hr {
-  border-color: #fad6d6;
-}
-
-body.home-clean-blue .showcase-badge {
-  background: #fbeeee;
-  border: 1px solid #f5e0df;
-  color: #8f3a3c;
-}
-
-body.home-clean-blue .badge-conference {
-  background: #fde9e7 !important;
-  color: #954a48 !important;
-}
-
-body.home-clean-blue .badge-workshop {
-  background: #fbf7e9 !important;
-  color: #a88f60 !important;
-}
-
-body.home-clean-blue .badge-arxiv {
-  background: #f5eded !important;
-  color: #89706f !important;
-}
-
-body.home-clean-blue .badge-project {
-  background: #f5e5ea !important;
-  color: #853d4d !important;
-}
-
-body.home-clean-blue .showcase-title {
-  color: #6e1010;
-}
-
-body.home-clean-blue .showcase-tags .meta-tag {
-  background: #fbf4f4 !important;
-  border: 1px solid #f1e2e1 !important;
-  color: #886b6a !important;
-}
-
-body.home-clean-blue .showcase-tags .topic-tag {
-  background: #fbf4f4;
-  border-color: #f1e2e1;
-  color: #886b6a;
-}
-
-body.home-clean-blue .showcase-meta {
-  background: #fff0f0;
-  border: 1px solid #ffc2bf;
-  color: #961f23;
-}
-
-body.home-clean-blue .showcase-authors {
-  color: #493938;
-}
-
-body.home-clean-blue .showcase-venue {
-  color: #9a7877;
-}
-
-body.home-clean-blue .showcase-submeta {
-  color: #945d5d;
-}
-
-body.home-clean-blue .showcase-btn {
-  background: #ffffff;
-  border: 1px solid #f2d2d2;
-  color: #8d3f40;
-}
-
-body.home-clean-blue .showcase-btn:hover {
-  background: #fff4f3;
-  border-color: #e39fa0;
-  color: #882f32;
-}
-
-body.home-clean-blue .edu-item {
-  background: #fff7f7;
-  border: 1px solid #fbd6d6;
-}
-
-body.home-clean-blue .edu-degree {
-  color: #6e1010;
-}
-
-body.home-clean-blue .edu-school {
-  color: #8f2a2e;
-}
-
-body.home-clean-blue .edu-time {
-  color: #925557;
-}
-
-body.home-clean-blue .edu-note {
-  color: #a36668;
-}
-
-body.home-clean-blue .ack-box {
-  background: #fff4f3;
-  border: 1px solid #fad6d6;
-  border-left: 3px solid #e88989;
-  color: #503f3f;
-}
-
