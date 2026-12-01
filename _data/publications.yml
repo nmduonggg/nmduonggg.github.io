@@ -1,0 +1,117 @@
+# Publications shown on the homepage (rendered by _includes/pub-card.html).
+#
+# Fields
+#   title     : paper title
+#   authors   : list of author names; names listed in `self_names` are bolded
+#   venue     : full venue name (shown in italics)
+#   badge     : short label on the left, e.g. "NeurIPS 2025"
+#   type      : conference | workshop | journal | arxiv | project  (sets badge color)
+#   tags      : short topic labels shown under the title
+#   preview   : optional image in /images/publications/
+#   selected  : true -> "Selected Publications"; otherwise listed under "Other Publications"
+#   links     : list of {name, url}
+#
+# Newest first. To add a paper, copy an entry and edit it.
+
+self_names:
+  - "Duong M. Nguyen"
+  - "Nguyen Manh Duong"
+
+papers:
+  - title: "Nonparametric Distribution Matching for Self-Supervised Whole-Slide Image Condensation"
+    authors: ["Duong M. Nguyen", "Trong Nghia Hoang", "Hang Thi Nguyen", "Thanh Trung Huynh", "Phi Le Nguyen", "Minh N. Do"]
+    venue: "ICML 2026 Workshop on Structured Probabilistic Inference & Generative Modeling (SPIGM)"
+    badge: "ICML-W 2026"
+    type: workshop
+    tags: ["Generative Modeling", "ML for Healthcare"]
+    preview: nonparametric.png
+    selected: true
+    links:
+      - { name: "PAPER", url: "https://openreview.net/forum?id=sxCxIp77bM" }
+
+  - title: "Learning Reconfigurable Representations for Multimodal Federated Learning with Missing Data"
+    authors: ["Duong M. Nguyen", "Trong Nghia Hoang", "Thanh Trung Huynh", "Quoc Viet Hung Nguyen", "Phi Le Nguyen"]
+    venue: "The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS 2025)"
+    badge: "NeurIPS 2025"
+    type: conference
+    tags: ["Multimodal Federated Learning"]
+    preview: pepsy.png
+    selected: true
+    links:
+      - { name: "PAPER", url: "https://openreview.net/forum?id=rMqQdJJz5r" }
+
+  - title: "Federated Prompt-Tuning with Heterogeneous and Incomplete Multimodal Client Data"
+    authors: ["Thu Hang Phung", "Duong M. Nguyen", "Thanh Trung Huynh", "Quoc Viet Hung Nguyen", "Trong Nghia Hoang", "Phi Le Nguyen"]
+    venue: "IEEE/CVF International Conference on Computer Vision (ICCV 2025)"
+    badge: "ICCV 2025"
+    type: conference
+    tags: ["Multimodal Federated Learning"]
+    preview: fed_prime.png
+    selected: true
+    links:
+      - { name: "PDF", url: "https://openaccess.thecvf.com/content/ICCV2025/papers/Phung_Federated_Prompt-Tuning_with_Heterogeneous_and_Incomplete_Multimodal_Client_Data_ICCV_2025_paper.pdf" }
+
+  - title: "Bridging Classification and Segmentation in Osteosarcoma Assessment via Foundation and Discrete Diffusion Models"
+    authors: ["Duong M. Nguyen", "Dac Thai Nguyen", "Trung Viet Nguyen", "Homi Yamada", "Huy Hieu Pham", "Phi Le Nguyen"]
+    venue: "IEEE 22nd International Symposium on Biomedical Imaging (ISBI 2025)"
+    badge: "ISBI 2025"
+    type: conference
+    tags: ["Generative Modeling", "ML for Healthcare"]
+    preview: fddm_im.png
+    selected: true
+    links:
+      - { name: "PAPER", url: "https://ieeexplore.ieee.org/abstract/document/10980711" }
+
+  - title: "A Semi-Supervised Learning Framework with Cross-Magnification Attention for Glioma Mitosis Classification"
+    authors: ["Duong M. Nguyen", "Nguyen Dang Huy Pham", "Phi Le Nguyen", "Minh N. Do"]
+    venue: "IEEE 22nd International Symposium on Biomedical Imaging (ISBI 2025)"
+    badge: "ISBI 2025"
+    type: conference
+    tags: ["ML for Healthcare"]
+    preview: sema.png
+    selected: false
+    links:
+      - { name: "PAPER", url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10981240" }
+
+  - title: "ENAF: A Multi-Exit Network with an Adaptive Patch Fusion for Large Image Super Resolution"
+    authors: ["Duong M. Nguyen", "Tuan Nghia Nguyen", "Xuan Truong Nguyen"]
+    venue: "IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2025)"
+    badge: "WACV 2025"
+    type: conference
+    tags: ["Efficient ML"]
+    preview: enaf.png
+    selected: true
+    links:
+      - { name: "PDF", url: "https://openaccess.thecvf.com/content/WACV2025/papers/Nguyen_ENAF_A_Multi-Exit_Network_with_an_Adaptive_Patch_Fusion_for_WACV_2025_paper.pdf" }
+
+  - title: "FedMAC: Tackling Partial-Modality Missing in Federated Learning with Cross-Modal Aggregation and Contrastive Regularization"
+    authors: ["Duong M. Nguyen", "Trung Thanh Nguyen", "Huy Hieu Pham", "Trong Nghia Hoang", "Phi Le Nguyen", "Thanh Trung Huynh"]
+    venue: "22nd International Symposium on Network Computing and Applications (NCA 2024)"
+    badge: "NCA 2024"
+    type: conference
+    tags: ["Multimodal Federated Learning"]
+    preview: fedmac.png
+    selected: true
+    links:
+      - { name: "arXiv", url: "https://arxiv.org/abs/2410.03070" }
+
+  - title: "FedCert: Federated Accuracy Certification"
+    authors: ["Minh Hieu Nguyen", "Huu Tien Nguyen", "Trung Thanh Nguyen", "Duong M. Nguyen", "Trong Nghia Hoang", "Truong Thao Nguyen", "Phi Le Nguyen"]
+    venue: "22nd International Symposium on Network Computing and Applications (NCA 2024)"
+    badge: "NCA 2024"
+    type: conference
+    tags: ["Trustworthy ML"]
+    preview: fedcert.png
+    selected: false
+    links:
+      - { name: "PAPER", url: "https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10945255" }
+
+  - title: "Platinum(II) Complexes Bearing the Simplest Olefin Ligand: A New Class Potential for the Development of Anticancer Drugs"
+    authors: ["Nguyen Thi Bang Linh", "Nguyen Hoang Ninh", "Pham Van Thong", "Tran Ngoc Dung", "Nguyen Manh Duong", "Le Thi Duyen", "Nguyen Thi Quynh Trang", "Le Thi Hong Hai", "Nguyen Thi Thanh Chi"]
+    venue: "Polyhedron, vol. 261, 117117, 2024"
+    badge: "Polyhedron 2024"
+    type: journal
+    tags: ["Chemistry"]
+    selected: false
+    links:
+      - { name: "PAPER", url: "https://www.sciencedirect.com/science/article/pii/S0277538724002936" }
