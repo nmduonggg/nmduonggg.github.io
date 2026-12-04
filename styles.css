@@ -1,0 +1,1292 @@
+@import url("https://fonts.googleapis.com/css2?family=Forum&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Noto+Serif+HK:wght@300;400;500&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,700&display=swap");
+
+:root {
+  /* Inspired by https://daveholloway.uk/ (bold, high-contrast, modern) */
+  /* All-gray background theme */
+  /* Single unified gray used everywhere */
+  /* Ocean palette (from your reference image) */
+  --bg: #2A4D88; /* Deep Blue */
+  --bg_light: #7C94B8; /* Ocean City */
+  --bg_mid: #B1BCC8; /* Glacial Salt */
+  --bg_foam: #D9D9D8; /* Concerto */
+  --panel: #ffffff;
+  --text: #0b0d12;
+  --muted: rgba(11, 13, 18, 0.68);
+  --line: rgba(11, 13, 18, 0.10);
+  --line-strong: rgba(11, 13, 18, 0.16);
+  --link: #0b2bd6;
+  --link-hover: #081f9a;
+  --accent: #0b2bd6;
+  --main-bg: #ffffff;
+  --nav-height: 52px;
+  /* Keep this for image sizing/etc if needed */
+  --profile-width: 240px;
+  /* Actual fixed info-card width */
+  --info-card-width: 240px;
+  --content-gap: 64px;
+  --page-pad: 88px;
+  --card-top: 12px;
+  --cards-top: calc(var(--nav-height) + var(--card-top));
+  --card-pad-top: 22px;
+  /* Main text block sizing */
+  --main-pad: 80px;
+  --text-max: 1180px;
+}
+
+/* Desktop: make side margins + column gap responsive to viewport width */
+@media (min-width: 1025px) {
+  :root {
+    --page-pad: clamp(16px, 4.5vw, 72px);
+    --content-gap: clamp(18px, 4vw, 72px);
+    --info-card-width: clamp(220px, 22vw, 300px);
+    --main-pad: clamp(24px, 5vw, 80px);
+  }
+}
+
+html { scroll-behavior: smooth; height: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100%;
+  background: transparent;
+  color: var(--text);
+  font-family: "Forum", "Noto Serif HK", ui-serif, Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  z-index: 0;
+}
+
+/* Slightly larger typography inside the main content card */
+.main-card .main-inner {
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+/* Forum for titles/headings */
+h1, h2, h3, .top-nav .brand {
+  font-family: "Forum", ui-serif, Georgia, "Times New Roman", Times, serif;
+  font-weight: 400;
+}
+
+/* Full-page background layer stretched to DOCUMENT height */
+/* Background is pinned to the viewport and keeps the photo's aspect ratio (cover).
+   The navbar paints the identical layer (same size/position), so it matches seamlessly
+   without any scroll-sync JS. A soft paper veil lowers contrast so content leads. */
+:root {
+  --bg-layers:
+    linear-gradient(rgba(246, 247, 250, 0.22), rgba(246, 247, 250, 0.22)),
+    url("/images/background.webp") center top / cover no-repeat,
+    var(--bg);
+  --bg-filter: saturate(0.82);
+}
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh; /* stable on mobile when the URL bar collapses */
+  z-index: -2;
+  pointer-events: none;
+  background: var(--bg-layers);
+  filter: var(--bg-filter);
+}
+
+/* Very subtle grain to avoid banding on large gradients */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 4px 4px;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+}
+
+/* Hide Quarto chrome to match reference repo. */
+.quarto-title-banner,
+#title-block-header,
+.page-footer,
+footer.footer,
+.nav-footer {
+  display: none !important;
+}
+
+#quarto-content,
+#quarto-document-content,
+.page-columns,
+.page-row,
+.page-layout-article,
+.content,
+main,
+main.content {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  background: transparent !important;
+}
+
+main.content { padding: 0 !important; }
+
+.site-shell {
+  min-height: 100vh;
+}
+
+/* Quarto sometimes centers page-full content; force full-bleed. */
+.site-shell.page-columns,
+.site-shell.page-full,
+.site-shell.page-columns.page-full {
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Top navigation bar */
+.top-nav {
+  position: fixed;
+  top: 0;
+  z-index: 1000;
+  height: var(--nav-height);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0 var(--page-pad);
+  /* Prevent main content from showing through.
+     We render the *page background* inside a pseudo-element. */
+  background: transparent;
+  position: fixed;
+  isolation: isolate;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  outline: 0;
+  /* Make the bottom border span full viewport width even inside Quarto wrappers */
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  box-sizing: border-box;
+}
+
+.top-nav { overflow: hidden; }
+.top-nav::before {
+  content: "";
+  position: absolute;
+  /* Same box as body::before (navbar is fixed at top:0, full width), clipped by the navbar */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--bg-layers);
+  filter: var(--bg-filter);
+}
+
+.top-nav .brand,
+.top-nav .nav-links a {
+  color: #ffffff;
+}
+
+.top-nav .nav-links a:hover {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+}
+
+.top-nav .brand {
+  font-weight: 700;
+  text-decoration: none;
+  margin-right: 0.25rem;
+  letter-spacing: -0.01em;
+}
+
+.top-nav .nav-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+/* Mobile-only hamburger button (hidden on desktop) */
+.top-nav .nav-toggle {
+  display: none;
+  margin-left: auto;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #ffffff;
+}
+.top-nav .nav-toggle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.65);
+  outline-offset: 2px;
+}
+.top-nav .nav-toggle-icon {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+  position: relative;
+}
+.top-nav .nav-toggle-icon::before,
+.top-nav .nav-toggle-icon::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.top-nav .nav-toggle-icon::before { top: -7px; }
+.top-nav .nav-toggle-icon::after { top: 7px; }
+
+.top-nav .nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.5rem;
+  border-radius: 10px;
+  border: 0;
+}
+
+.top-nav .nav-links a:hover {
+  border-color: transparent;
+}
+
+.top-nav .nav-links a:hover {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+/* Space below fixed navbar handled in .content-shell.page-columns padding */
+
+/* Space below fixed navbar */
+.site-shell {
+  padding-top: 0;
+}
+
+/* Background gradient is on body */
+.content-shell { background: transparent; }
+
+/* Two floating cards on top of gradient */
+.content-shell {
+  display: flex;
+  width: 100%;
+  min-height: calc(100vh - var(--nav-height));
+  padding-bottom: var(--card-top);
+}
+
+/* Quarto adds layout classes; force our own column layout. */
+.content-shell.page-columns,
+.content-shell.page-full,
+.content-shell.page-columns.page-full {
+  display: flex !important;
+  gap: var(--content-gap) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  /* Desktop layout: two columns in normal flow */
+  padding: var(--cards-top) var(--page-pad) 0 var(--page-pad) !important;
+  box-sizing: border-box;
+}
+
+/* Desktop: keep both cards top-aligned (container padding/top handles spacing) */
+.profile-card,
+.main-card {
+  margin-top: 0 !important;
+}
+
+.content-shell.page-columns > aside.profile-card {
+  order: 0 !important;
+}
+
+.content-shell.page-columns > main.main-card {
+  order: 1 !important;
+}
+
+/* Floating left info card (only as tall as its content) */
+.profile-card {
+  flex: 0 0 var(--info-card-width);
+  width: var(--info-card-width);
+  align-self: flex-start;
+  margin: 0;
+  position: sticky;
+  top: var(--cards-top);
+  max-height: calc(100vh - var(--cards-top) - var(--card-top));
+  overflow: auto;
+  background: var(--panel);
+  border: 0;
+  border-radius: 0;
+  padding: var(--card-pad-top) 28px 16px 28px;
+  box-sizing: border-box;
+  backdrop-filter: none;
+  box-shadow: none;
+}
+
+/* Floating main content card (full height) */
+.main-card {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  background: var(--main-bg) !important;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  backdrop-filter: none;
+  min-height: calc(100vh - var(--nav-height) - 48px);
+  /* Let the PAGE scroll, so the background spans full document height */
+  overflow: visible;
+  box-shadow: none;
+}
+
+.main-card .main-inner {
+  padding: var(--card-pad-top) var(--main-pad) 2rem var(--main-pad);
+  background: transparent;
+}
+
+/* Constrain text line length inside main column */
+.main-inner {
+  max-width: var(--text-max) !important;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.profile-avatar {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 8px solid rgba(255, 255, 255, 0.75);
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.profile-name {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 0.35rem 0 0;
+  border: 0 !important;
+  color: #002FA7; /* match section headings */
+}
+
+.profile-sub {
+  text-align: center;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0.1rem 0 0.9rem;
+  /* Ensure Chinese renders with the intended CJK serif */
+  font-family: "Noto Serif HK", "Forum", ui-serif, Georgia, "Times New Roman", Times, serif;
+}
+
+/* Quarto may add anchored heading decorations—disable them for the name. */
+.profile-name.anchored::after,
+.profile-name .anchorjs-link {
+  display: none !important;
+}
+
+.profile-links {
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.profile-links a {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.profile-links a.no-click {
+  pointer-events: none;
+  cursor: default;
+}
+
+.corner-copyright {
+  position: fixed;
+  left: 16px;
+  bottom: 12px;
+  z-index: 1200;
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 12px;
+  line-height: 1.2;
+  background: transparent;
+  border: 0;
+  pointer-events: none;
+}
+
+.profile-links a:hover {
+  color: var(--link-hover);
+}
+
+.profile-links i.bi {
+  width: 22px;
+  text-align: center;
+  font-size: 1.1rem;
+  color: #2d3e56;
+}
+
+/* Make headings match the clean style. */
+h2, h3 { font-family: "Crimson Text", serif; }
+h2 {
+  margin: 0 0 0.7rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #002FA7; /* Klein blue */
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+  padding-bottom: 0 !important;
+}
+
+/* Add space between sections (space appears after previous section) */
+.main-inner h2 {
+  margin-top: 2rem;
+}
+.main-inner h2:first-of-type {
+  margin-top: 0;
+}
+
+/* Light divider line after each section heading */
+h2::after {
+  content: "";
+  display: block;
+  height: 1px;
+  background: rgba(11, 13, 18, 0.10);
+  margin-top: 0.55rem;
+}
+
+.anchored .anchorjs-link { display: none !important; }
+
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; }
+
+/* Headings + body copy contrast like the inspiration */
+h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+p, li, .showcase-authors, .showcase-venue {
+  color: rgba(11, 13, 18, 0.92);
+}
+
+/* Make each paper/project title bold */
+.showcase-title {
+  font-weight: 700;
+}
+
+/* Space between papers/projects */
+.showcase-item {
+  margin: 0 0 1.15rem 0;
+  border-left: 2px solid rgba(11, 13, 18, 0.12);
+  padding-left: 0.9rem;
+}
+.showcase-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Education: degree like title, school like authors */
+.edu-item {
+  margin: 0 0 1.15rem 0;
+  border-left: 2px solid rgba(11, 13, 18, 0.12);
+  padding-left: 0.9rem;
+}
+.edu-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Space between education list and the following paragraph */
+.edu-list {
+  margin-bottom: 1.25rem;
+}
+.edu-degree {
+  font-weight: 700; /* like .showcase-title */
+}
+.edu-school {
+  font-style: italic; /* like .showcase-authors */
+}
+.edu-time,
+.edu-note {
+}
+
+.showcase-authors {
+  font-style: italic;
+}
+
+/* Paper/project links: comma-separated, colored, underline on hover */
+.showcase-links a {
+  color: #78A2D2;
+  text-decoration: none;
+}
+.showcase-links a:hover {
+  text-decoration: underline;
+}
+
+/* Put venue on same row as meta tags */
+.showcase-meta {
+  display: block;
+}
+
+.showcase-venue {
+  white-space: normal;
+  font-style: normal;
+}
+
+.showcase-venue em {
+  font-style: normal;
+}
+
+@media (max-width: 720px) {
+  .showcase-venue {
+    white-space: normal;
+  }
+}
+
+/* Research interest tag colors */
+.topic-mm { color: var(--topic-mm); font-weight: 600; }
+.topic-gen { color: var(--topic-gen); font-weight: 600; }
+.topic-health { color: var(--topic-health); font-weight: 600; }
+.topic-robot { color: var(--topic-robot); font-weight: 600; }
+
+/* (legacy) profile-column styles removed; using .profile-card now */
+
+/* Make the icon/link list feel more “UI” */
+.profile-links a {
+  padding: 0.15rem 0;
+}
+
+.profile-links a:hover {
+  color: var(--accent);
+}
+
+.profile-links i.bi {
+  color: #2d3e56;
+}
+
+/* Keep your existing section anchors usable with the rail nav. */
+#about,
+#news,
+#research-interests,
+#publications,
+#projects,
+#experience,
+#education {
+  scroll-margin-top: calc(var(--nav-height) + 14px);
+}
+
+@media (max-width: 980px) {
+  :root {
+    --profile-width: 280px;
+    --info-card-width: 300px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Avoid compositing seams on mobile/tablet */
+  body::after { display: none; }
+  .top-nav { transform: translateZ(0); }
+
+  .top-nav {
+    padding: 0 16px;
+    height: auto;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  /* Mobile navbar: brand + hamburger (links live below the nav) */
+  .top-nav .brand {
+    align-self: center;
+    white-space: nowrap;
+  }
+  .top-nav .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .top-nav .nav-links {
+    display: none; /* hide desktop links on mobile */
+  }
+
+  /* Mobile menu block that expands BELOW the fixed navbar */
+  .mobile-nav-links {
+    padding: 0 16px 0 16px; /* no hidden spacing when closed */
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition:
+      max-height 260ms ease,
+      opacity 200ms ease,
+      transform 260ms ease;
+  }
+  .mobile-nav-links.is-open {
+    padding: calc(var(--nav-height) + 8px) 16px 0 16px;
+    /* Large enough to show all items; keeps transition smooth */
+    max-height: 600px;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .mobile-nav-links a {
+    display: block;
+    /* Transparent menu over background (no white box) */
+    color: rgba(255, 255, 255, 0.96);
+    padding: 10px 0;
+    border-radius: 0;
+    background: transparent;
+    backdrop-filter: none;
+    margin-bottom: 6px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .mobile-nav-links a:hover {
+    background: transparent;
+    text-decoration: underline;
+  }
+
+  /* Remove desktop fixed-sidebar offset padding on mobile */
+  .content-shell.page-columns,
+  .content-shell.page-full,
+  .content-shell.page-columns.page-full {
+    display: block !important; /* override desktop flex !important */
+    /* Tighter spacing between navbar and first card on mobile */
+    padding: calc(var(--nav-height) + 4px) 16px 0 16px !important;
+    gap: 16px !important;
+  }
+
+  .content-shell {
+    display: block;
+  }
+  .profile-card {
+    position: static !important; /* ensure not fixed on mobile */
+    left: auto !important;
+    top: auto !important;
+    max-height: none;
+    margin: 16px 0 0 0 !important;
+    width: auto !important;
+    flex: none !important;
+  }
+  .main-card {
+    margin: 16px 0 16px 0 !important;
+    min-height: auto;
+    width: auto !important;
+  }
+  .main-card .main-inner {
+    padding: 1.25rem 1.25rem;
+  }
+
+  /* Mobile: profile links in 3 columns, centered rows */
+  .profile-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-items: center;
+    text-align: center;
+    column-gap: 8px;
+    row-gap: 12px;
+  }
+  .profile-links a {
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+  }
+  .profile-links i.bi {
+    width: auto;
+  }
+}
+
+/* ===== Editorial style: paper panels, hairlines, typographic hierarchy ===== */
+:root {
+  --body-font: "Newsreader", "Noto Serif HK", Georgia, serif;
+  --display-font: "Forum", "Newsreader", Georgia, serif;
+  --paper: #fcfcfa;
+  --ink: #1a2032;
+  --ink-soft: #363d4f;
+  --ink-muted: #6b7182;
+  --hairline: rgba(26, 32, 50, 0.12);
+  --accent: #2a4d88;
+  --link: #2a4d88;
+  --link-hover: #142c57;
+  --oral: #b2384f;   /* rose-crimson: reads as red, but sits with the navy/violet palette */
+  /* One accent family: all research topics share the ink-navy accent */
+  --topic-mm: var(--accent);
+  --topic-gen: var(--accent);
+  --topic-robot: var(--accent);
+  --topic-health: var(--accent);
+}
+
+body,
+.main-card .main-inner,
+p, li,
+.showcase-title, .showcase-authors, .showcase-venue,
+.edu-degree, .edu-school, .edu-time, .edu-note,
+.ack-box,
+.profile-links a {
+  font-family: var(--body-font);
+}
+body {
+  color: var(--ink);
+  font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+.main-card .main-inner {
+  font-size: 1.1rem;
+  line-height: 1.7;
+}
+p, li { color: var(--ink-soft); }
+strong { font-weight: 600; color: var(--ink); }
+
+/* Display face (Forum) for the name and section headings */
+.top-nav .brand,
+.profile-name,
+.main-inner h2 {
+  font-family: var(--display-font);
+  font-weight: 400;
+}
+.profile-name {
+  font-size: 1.75rem;
+  color: var(--ink);
+  letter-spacing: 0.01em;
+}
+.profile-sub {
+  font-family: "Noto Serif HK", serif;
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+.main-inner h2 {
+  font-size: 1.8rem;
+  line-height: 1.15;
+  letter-spacing: 0.005em;
+  color: var(--ink);
+  margin-top: 2.4rem;
+  margin-bottom: 1rem;
+}
+.main-inner h2::after {
+  height: 1px;
+  background: var(--hairline);
+  margin-top: 0.65rem;
+}
+
+/* Panels: clean paper, softly lifted off the ocean */
+.profile-card,
+.main-card {
+  background: var(--paper) !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  box-shadow:
+    0 1px 2px rgba(12, 24, 48, 0.12),
+    0 28px 60px -30px rgba(12, 24, 48, 0.6) !important;
+}
+.profile-avatar {
+  box-shadow:
+    0 0 0 5px var(--paper),
+    0 0 0 6px rgba(26, 32, 50, 0.16),
+    0 18px 34px -18px rgba(12, 24, 48, 0.6);
+}
+.profile-links a {
+  color: var(--ink-soft);
+  font-weight: 500;
+  font-size: 1rem;
+}
+.profile-links a:hover { color: var(--accent); text-decoration: none; }
+.profile-links i.bi { color: var(--accent); }
+
+/* In-text links: quiet ink-blue with a fine underline */
+.main-inner a {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(42, 77, 136, 0.3);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+.main-inner a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+/* Publications, projects, education: an open list divided by hairlines */
+.pub-note {
+  color: var(--ink-muted);
+  font-size: 0.92rem;
+  font-style: italic;
+  margin: -0.2rem 0 0.2rem;
+}
+.showcase-item,
+.edu-item {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 1.2rem 0;
+  margin: 0;
+}
+.showcase-item + .showcase-item,
+.edu-item + .edu-item {
+  border-top: 1px solid var(--hairline);
+}
+.main-inner h2 + .showcase-item,
+.pub-note + .showcase-item,
+.edu-list > .edu-item:first-child {
+  padding-top: 0.35rem;
+}
+.main-inner p strong { font-weight: 560; }
+.showcase-title {
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+/* Authors: everyone in full ink; co-first authors underlined, self in bold */
+.showcase-authors {
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.showcase-authors strong { color: var(--ink); font-weight: 700; }
+.cofirst {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: currentColor;
+}
+.showcase-meta {
+  margin-top: 0.3rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.showcase-venue { color: var(--ink-soft); font-style: normal; }
+.showcase-venue strong { color: var(--accent); font-weight: 600; }
+.showcase-also {
+  margin-top: 0.1rem;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  font-style: normal;
+}
+.venue-oral {
+  color: var(--oral);
+  font-style: normal;
+  font-weight: 600;
+}
+.venue-sep {
+  margin: 0 0.45em;
+  color: var(--ink-muted);
+}
+.equal-note {
+  color: var(--ink-muted);
+  font-size: 0.9em;
+  font-style: italic;
+  white-space: nowrap;
+}
+
+/* Paper links as small tracked capitals (the commas in the markup are hidden) */
+.showcase-links {
+  font-size: 0;
+  margin-top: 0.65rem;
+}
+.showcase-links a {
+  display: inline-block;
+  margin: 0 1.4rem 0.35rem 0;
+  padding-bottom: 1px;
+  font-family: var(--body-font);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #4676b1;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(70, 118, 177, 0.4);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+.showcase-links a:last-child { margin-right: 0; }
+.showcase-links a:hover {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+  text-decoration: none;
+}
+
+/* Education: dates set flush right, like a CV */
+.edu-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 1.5rem;
+  align-items: baseline;
+}
+.edu-degree { grid-column: 1; grid-row: 1; font-weight: 600; color: var(--ink); }
+.edu-school { grid-column: 1; font-style: italic; color: var(--ink-soft); }
+.edu-note { grid-column: 1; color: var(--ink-muted); font-size: 0.95rem; }
+.edu-time {
+  grid-column: 2;
+  grid-row: 1;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@media (max-width: 560px) {
+  .edu-item { display: block; }
+}
+
+.ack-box {
+  margin-top: 2.25rem;
+  padding: 1.25rem 0 0;
+  border-left: 0;
+  border-top: 1px solid var(--hairline);
+  color: var(--ink-soft);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.65;
+}
+.ack-box a { font-style: normal; }
+
+@media (max-width: 1024px) {
+  .main-card .main-inner { padding: 1.75rem 1.4rem; }
+}
+
+/* Mobile: the five profile links on one compact row */
+@media (max-width: 1024px) {
+  .profile-links {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    column-gap: 4px;
+    row-gap: 0;
+    margin-top: 0.5rem;
+  }
+  .profile-links a {
+    gap: 0.2rem;
+    font-size: 0.8rem;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .profile-links i.bi { font-size: 1.05rem; }
+}
+@media (max-width: 560px) {
+  .showcase-links a { margin-right: 0.95rem; letter-spacing: 0.1em; }
+  .profile-links a { font-size: 0.7rem; }
+  .profile-links .label-long { display: none; }
+}
+
+/* News: dated one-liners; dates set in quiet tracked capitals like the paper links */
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.news-list li {
+  display: grid;
+  grid-template-columns: 7.2rem minmax(0, 1fr);
+  column-gap: 1rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  line-height: 1.6;
+}
+.news-date {
+  color: var(--ink-muted);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.news-text { color: var(--ink-soft); }
+@media (max-width: 560px) {
+  .news-list li {
+    grid-template-columns: 1fr;
+    row-gap: 0.05rem;
+    padding: 0.45rem 0;
+  }
+}
+
+/* One-line summary under each paper */
+.showcase-tldr {
+  margin-top: 0.4rem;
+  color: var(--ink-soft);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+/* Publication topic tags: soft pills above each title, normal case for readability */
+.pub-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.3rem;
+}
+.pub-tag {
+  font-family: var(--body-font);
+  font-size: 0.85rem;
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 0.05rem 0.55rem;
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgba(42, 77, 136, 0.08);
+}
+
+/* Publication teaser figure/animation beside each paper (stacks above the text on phones) */
+.showcase-item.has-media {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  column-gap: 1.25rem;
+  align-items: start;
+}
+.showcase-media {
+  display: block;
+  margin-top: 0.2rem;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #fff;
+  border-bottom: 1px solid var(--hairline) !important;
+}
+.showcase-media img,
+.showcase-media video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .showcase-item.has-media { grid-template-columns: 1fr; row-gap: 0.6rem; }
+  .showcase-media { max-width: 420px; }
+}
+/* Video teaser with a title overlay (Real2Worlds2Real cover); the title fades on hover to show the clip */
+.showcase-media.media-cover { position: relative; container-type: inline-size; }
+.media-cover .cover-title {
+  position: absolute; inset: 44% 0 auto; transform: translateY(-50%);
+  display: grid; gap: 0.2rem; padding: 0.45rem 0.4rem;
+  background: linear-gradient(transparent, rgba(12, 15, 21, 0.78) 28%, rgba(12, 15, 21, 0.78) 72%, transparent);
+  color: #f0f5f8; text-align: center; font-family: "DM Sans", system-ui, sans-serif;
+  transition: opacity 250ms ease; pointer-events: none;
+}
+.media-cover .cover-wordmark { font-size: 10.4cqw; font-weight: 700; line-height: 1.02; letter-spacing: -0.06em; white-space: nowrap; }
+.media-cover .cover-num { color: #b0bbc3; font-weight: 400; }
+.media-cover .cover-worlds { background: linear-gradient(100deg, #89ded5, #c2adff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.media-cover .cover-subtitle { font-size: clamp(0.5rem, 3.45cqw, 0.8rem); line-height: 1.2; text-wrap: balance; }
+.media-cover:hover .cover-title { opacity: 0; }
+
+/* Small, single-color institution marks beside Experience / Education entries.
+   Official files: Illinois limited-use single-color Block I, UCLA single-color wordmark; HKU has no single-color
+   shield, so its crest is shown small in color. Apple uses the Bootstrap Icons glyph in ink. */
+.edu-item.has-logo {
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+}
+.edu-item.has-logo .edu-logo {
+  grid-column: 1;
+  grid-row: 1 / span 3;
+  align-self: start;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 40px;
+  margin-top: 0.1rem;
+}
+.edu-logo img { max-width: 46px; max-height: 34px; width: auto; height: auto; display: block; }
+.edu-logo .bi { font-size: 30px; line-height: 1; color: var(--ink); }
+.edu-item.has-logo .edu-degree,
+.edu-item.has-logo .edu-school,
+.edu-item.has-logo .edu-note { grid-column: 2; }
+.edu-item.has-logo .edu-time { grid-column: 3; grid-row: 1; }
+@media (max-width: 560px) {
+  /* phones: keep the mark at the left, stack degree / school / dates in one column beside it */
+  .edu-item.has-logo { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 0.85rem; }
+  .edu-item.has-logo .edu-logo { width: 40px; grid-row: 1 / span 4; }
+  .edu-item.has-logo .edu-time { grid-column: 2; grid-row: auto; }
+}
+
+/* ===== Quiet "gold & water" theme: rice-paper ivory, mist blue, faint water lines, antique-gold hairlines ===== */
+:root {
+  --ivory: #f7f6f2;
+  --mist: #dde6f2;   /* mist blue, washed in more fully */
+  --gold: #c8b48c;   /* pale champagne gold: luminous, not ochre */
+  --gold-soft: rgba(200, 180, 140, 0.55);
+  --paper: #fdfcf9;
+  --bg-layers:
+    url("/images/bg-water.svg") center / cover no-repeat,
+    /* 金生水: a warm gold light from above settles into mist-blue water below */
+    radial-gradient(70% 45% at 16% 0%, rgba(243, 236, 220, 0.6) 0%, rgba(243, 236, 220, 0) 65%),
+    radial-gradient(110% 70% at 85% 100%, rgba(200, 216, 238, 0.95) 0%, rgba(200, 216, 238, 0) 70%),
+    linear-gradient(180deg, #f8f7f4 0%, #eff2f6 48%, #e1e8f3 100%);
+  --bg-filter: none;
+}
+body { background: var(--ivory); }
+body::after { display: none; }                 /* no grain overlay */
+
+/* Navbar: translucent paper with a single gold hairline */
+.top-nav::before {
+  background: rgba(250, 250, 247, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  filter: none;
+  border-bottom: 1px solid var(--gold-soft);
+}
+.top-nav .brand,
+.top-nav .nav-links a,
+.top-nav .nav-toggle { color: var(--ink) !important; }
+.top-nav .nav-links a:hover { color: var(--gold) !important; }
+
+@media (max-width: 1024px) {
+  .mobile-nav-links.is-open { background: rgba(250, 250, 247, 0.96); }
+  .mobile-nav-links a { color: var(--ink) !important; }
+  .mobile-nav-links a:hover { color: var(--gold) !important; }
+}
+
+/* Panels: paper on paper, lifted by a whisper of shadow and a hairline edge */
+.profile-card,
+.main-card {
+  background: var(--paper) !important;
+  border: 1px solid rgba(26, 32, 50, 0.06) !important;
+  box-shadow: 0 1px 2px rgba(30, 45, 80, 0.05), 0 24px 48px -32px rgba(30, 45, 80, 0.28) !important;
+}
+
+/* Section rules: a short gold lead-in on the hairline */
+.main-inner h2::after {
+  background: linear-gradient(90deg, var(--gold) 0 44px, var(--hairline) 44px 100%);
+}
+.profile-avatar {
+  box-shadow:
+    0 0 0 5px var(--paper),
+    0 0 0 6px var(--gold-soft),
+    0 16px 30px -20px rgba(30, 45, 80, 0.45);
+}
+.corner-copyright { color: var(--ink-muted); }
+/* teaser frames: same paper as the card, hairline in the page's ink, so figures sit flush */
+.showcase-media {
+  background: var(--paper);
+  border: 1px solid rgba(26, 32, 50, 0.08);
+  border-bottom: 1px solid rgba(26, 32, 50, 0.08) !important;
+}
+
+/* ===== Section typography, tuned to the gold & water theme =====
+   ink-navy for text, ONE link blue everywhere, mist blue for quiet surfaces,
+   champagne gold only for hairlines and hover. */
+:root {
+  --link: #2f4f86;
+  --link-hover: #1d3463;
+  --mist-ink: #5b6f92;          /* blue-grey for secondary lines */
+  --accent: #2f4f86;
+}
+a { color: var(--link); }
+.main-inner p a,
+.ack-box a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(47, 79, 134, 0.28);
+}
+.main-inner p a:hover,
+.ack-box a:hover { color: var(--link-hover); text-decoration-color: var(--gold); }
+
+/* Body copy: fewer, softer emphases */
+.main-inner p strong { font-weight: 560; color: var(--ink); }
+.topic-tag,
+.topic-mm, .topic-gen, .topic-robot, .topic-health {
+  color: var(--ink) !important;
+  font-weight: 560 !important;
+  background-image: linear-gradient(var(--gold-soft), var(--gold-soft));
+  background-repeat: no-repeat;
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  padding-bottom: 1px;
+}
+
+/* Publications */
+.pub-tag {
+  background: rgba(120, 150, 194, 0.12);
+  color: #3f5a86;
+  font-size: 0.8rem;
+  letter-spacing: 0.01em;
+}
+.showcase-authors { color: var(--ink-soft); }
+.showcase-authors strong { color: var(--ink); }
+.showcase-venue strong { color: var(--link); }
+.showcase-links a {
+  color: var(--link);
+  border-bottom-color: rgba(47, 79, 134, 0.28);
+}
+.showcase-links a:hover {
+  color: var(--link-hover);
+  border-bottom-color: var(--gold);
+}
+
+/* Experience / Education: three clear tiers */
+.edu-degree { color: var(--ink); }
+.edu-school { color: var(--mist-ink); }
+.edu-time { color: var(--ink-muted); font-size: 0.9rem; letter-spacing: 0.01em; }
+.edu-note { color: var(--ink-muted); }
+.showcase-item + .showcase-item,
+.edu-item + .edu-item { border-top-color: rgba(26, 32, 50, 0.07); }
+
+/* Sidebar */
+.profile-sub {
+  color: var(--mist-ink);
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.profile-sub::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0.15rem;
+  width: 28px;
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--gold);
+}
+.profile-links a { color: var(--ink-soft); font-weight: 500; }
+.profile-links a i { color: var(--mist-ink); }
+.profile-links a:hover { color: var(--ink); }
+.profile-links a:hover span { box-shadow: inset 0 -1px 0 var(--gold); }
+
+/* Acknowledgement: a quiet aside, not a block of italics */
+.ack-box {
+  border-top: 0;
+  border-left: 2px solid var(--gold-soft);
+  padding: 0.15rem 0 0.15rem 1rem;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  font-style: normal;
+}
+
+/* The fixed corner copyright collides with content on narrow screens */
+@media (max-width: 1024px) {
+  .corner-copyright { display: none; }
+}
+
+html { scroll-padding-top: 70px; }
+
+/* Research Interests (content unchanged): a lead line, a body paragraph, and the vision as a quiet aside */
+.ri-lead {
+  font-size: 1.2rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0.2rem 0 1.1rem;
+}
+.ri-body { color: var(--ink-soft); }
+.ri-body strong,
+.ri-vision strong { font-weight: 560; color: var(--ink); }
+.ri-vision {
+  color: var(--ink-soft);
+  border-left: 2px solid var(--gold-soft);
+  padding: 0.1rem 0 0.1rem 1.1rem;
+  margin-top: 1.1rem;
+}

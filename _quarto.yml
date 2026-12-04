@@ -1,0 +1,53 @@
+project:
+  type: website
+  output-dir: docs
+  resources:
+    - images
+    - files
+    - cv
+
+website:
+  title: "Duong M. Nguyen"
+  site-url: https://nmduonggg.github.io/
+  favicon: images/logo.png
+  description: "Duong M. Nguyen, CS Ph.D. student at UIUC working on trustworthy and efficient machine learning, generative modeling, and ML for healthcare."
+  navbar: false
+
+format:
+  html:
+    theme: cosmo
+    css:
+      - styles.css   # from suihangke.github.io (style_transfer); keep unchanged
+      - custom.css   # site-specific overrides: Montserrat, blue palette, layout tweaks
+    toc: false
+    smooth-scroll: true
+    include-in-header:
+      text: |
+        <link rel="apple-touch-icon" href="/images/logo.png">
+        <meta property="og:type" content="website">
+        <meta property="og:url" content="https://nmduonggg.github.io/">
+        <meta property="og:title" content="Duong M. Nguyen">
+        <meta property="og:description" content="Duong M. Nguyen, CS Ph.D. student at UIUC working on trustworthy and efficient machine learning, generative modeling, and ML for healthcare.">
+        <meta property="og:image" content="https://nmduonggg.github.io/images/prof_pic.jpg">
+        <meta name="twitter:card" content="summary">
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "ProfilePage",
+          "url": "https://nmduonggg.github.io/",
+          "mainEntity": {
+            "@type": "Person",
+            "name": "Duong M. Nguyen",
+            "url": "https://nmduonggg.github.io/",
+            "image": "https://nmduonggg.github.io/images/prof_pic.jpg",
+            "jobTitle": "Ph.D. Student",
+            "affiliation": {"@type": "CollegeOrUniversity", "name": "University of Illinois Urbana-Champaign"},
+            "alumniOf": {"@type": "CollegeOrUniversity", "name": "Hanoi University of Science and Technology"},
+            "sameAs": [
+              "https://scholar.google.com/citations?user=BC8UcVQAAAAJ",
+              "https://github.com/nmduonggg",
+              "https://www.linkedin.com/in/nmduonggg"
+            ]
+          }
+        }
+        </script>
