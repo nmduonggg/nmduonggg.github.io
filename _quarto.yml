@@ -5,6 +5,7 @@ project:
     - images
     - files
     - cv
+    - galaxy.js
 
 website:
   title: "Duong M. Nguyen"
@@ -21,6 +22,9 @@ format:
       - custom.css   # site-specific overrides: Montserrat, blue palette, layout tweaks
     toc: false
     smooth-scroll: true
+    include-after-body:
+      text: |
+        <script src="/galaxy.js"></script>
     include-in-header:
       text: |
         <link rel="apple-touch-icon" href="/images/logo.png">

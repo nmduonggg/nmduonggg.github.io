@@ -355,7 +355,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
   </main>
 </div>
 
-<div class="corner-copyright">&copy; 2026 Duong M. Nguyen &middot; Design adapted from <a href="https://suihangke.github.io/">suihangke.github.io</a></div>
+<div class="corner-copyright">&copy; 2026 Duong M. Nguyen<br>Design adapted from <a href="https://suihangke.github.io/">suihangke.github.io</a></div>
 ```
 
 :::
