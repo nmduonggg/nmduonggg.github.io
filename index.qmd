@@ -1,0 +1,361 @@
+---
+title: "Duong M. Nguyen"
+pagetitle: "Duong M. Nguyen"
+# Old URLs from the previous (Jekyll/al-folio) site redirect here.
+aliases:
+  - /about/
+  - /about.html
+  - /news/
+  - /publications/
+  - /projects/
+  - /teaching/
+  - /blog/
+---
+
+<!--
+  Homepage. Layout and styles follow suihangke.github.io (style_transfer branch):
+  styles.css is kept as in that repo; site-specific changes live in custom.css.
+
+  To add a news item: copy one <li> in the News list (newest first).
+  To add a paper: copy a <div class="showcase-item ..."> block in Publications.
+    - preview image goes in images/publications/ (any size; it is scaled to fit)
+    - drop "has-media" and the <a class="showcase-media"> line if there is no image
+    - move it inside <details class="more-pubs"> to list it under "Other Publications"
+-->
+
+::: {.site-shell}
+
+```{=html}
+<nav class="top-nav" aria-label="Section navigation">
+  <a class="brand" href="/">Duong M. Nguyen</a>
+  <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+    <span class="nav-toggle-icon" aria-hidden="true"></span>
+  </button>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#news">News</a>
+    <a href="#research-interests">Research</a>
+    <a href="#publications">Publications</a>
+    <a href="#experience">Experience</a>
+    <a href="#education">Education</a>
+    <a href="/files/CV_DuongNguyen.pdf">CV</a>
+  </div>
+</nav>
+
+<div class="mobile-nav-links" aria-label="Mobile section navigation">
+  <a href="#about">About</a>
+  <a href="#news">News</a>
+  <a href="#research-interests">Research</a>
+  <a href="#publications">Publications</a>
+  <a href="#experience">Experience</a>
+  <a href="#education">Education</a>
+  <a href="/files/CV_DuongNguyen.pdf">CV</a>
+</div>
+
+<script>
+  (function () {
+    const nav = document.querySelector(".top-nav");
+    const toggle = document.querySelector(".top-nav .nav-toggle");
+    const menu = document.querySelector(".mobile-nav-links");
+    if (nav && toggle && menu) {
+      const close = () => {
+        menu.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+      };
+      toggle.addEventListener("click", () => {
+        const open = menu.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      menu.addEventListener("click", (e) => {
+        if (e.target && e.target.closest("a")) close();
+      });
+      document.addEventListener("click", (e) => {
+        if (!nav.contains(e.target) && !menu.contains(e.target)) close();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") close();
+      });
+    }
+  })();
+</script>
+
+<div class="content-shell">
+  <aside class="profile-card" aria-label="Profile">
+```
+
+![](/images/prof_pic.jpg){.profile-avatar alt="Duong M. Nguyen"}
+
+<h2 class="profile-name">Duong M. Nguyen</h2>
+<div class="profile-sub">Ph.D. Student in CS @ UIUC</div>
+
+```{=html}
+    <ul class="profile-links">
+      <li><a href="mailto:nmduongg@illinois.edu"><i class="bi bi-envelope"></i><span>Email</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=BC8UcVQAAAAJ"><i class="bi bi-mortarboard"></i><span><span class="label-long">Google </span>Scholar</span></a></li>
+      <li><a href="https://github.com/nmduonggg"><i class="bi bi-github"></i><span>GitHub</span></a></li>
+      <li><a href="https://www.linkedin.com/in/nmduonggg"><i class="bi bi-linkedin"></i><span>LinkedIn</span></a></li>
+      <li><a href="/files/CV_DuongNguyen.pdf"><i class="bi bi-file-earmark-person"></i><span>CV</span></a></li>
+    </ul>
+  </aside>
+
+  <main class="main-card">
+    <div class="main-inner">
+```
+
+<h2 id="about">About Me</h2>
+
+Hey there! Duong M. Nguyen is a second-year Ph.D. student in [Computer Science](https://siebelschool.illinois.edu/) at the [University of Illinois Urbana-Champaign](https://illinois.edu/), jointly advised by [Prof. Alexander Schwing](https://www.alexander-schwing.de) and [Prof. Zhizhen Zhao](https://zhizhenz.ece.illinois.edu).
+
+Prior to UIUC, he obtained his B.Sc. degree (advanced program) at the [Hanoi University of Science and Technology](https://hust.edu.vn/en/) under the supervision of [Prof. Phi Le Nguyen](https://scholar.google.com/citations?user=L_NKoQwAAAAJ&hl=en), and was a research assistant at the [Institute for AI Innovation and Societal Impact (AI4LIFE)](https://ai4life.hust.edu.vn/).
+
+<h2 id="news">News</h2>
+
+```{=html}
+<ul class="news-list">
+  <li><span class="news-date">Jun 2026</span><span class="news-text">One <a href="https://openreview.net/forum?id=sxCxIp77bM">paper</a> accepted at <a href="https://spigmworkshop2026.github.io">SPIGM@ICML 2026</a>. Let's chat more if you are interested!</span></li>
+  <li><span class="news-date">May 2026</span><span class="news-text">Relocated to New York City for my internship with the Agent Warden team at <a href="https://www.dynamo.ai">Dynamo AI</a>. Feel free to hit me up if you want to grab coffee!</span></li>
+  <li><span class="news-date">May 2026</span><span class="news-text">Honored to receive the Gold Reviewer Award from <a href="https://icml.cc">ICML 2026</a>.</span></li>
+  <li><span class="news-date">Jan 2026</span><span class="news-text">Started working with the research team of the <a href="https://arpa-h.gov/explore-funding/awards/1631">MASCOT project</a> at UIUC.</span></li>
+  <li><span class="news-date">Sep 2025</span><span class="news-text">One <a href="https://neurips.cc/virtual/2025/poster/115784">paper</a> accepted at <a href="https://neurips.cc/Conferences/2025/CallForPapers">NeurIPS 2025</a>. See you in San Diego!</span></li>
+  <li><span class="news-date">Aug 2025</span><span class="news-text">Relocated to Illinois to start my Ph.D. in CS at the <a href="https://illinois.edu/">University of Illinois Urbana-Champaign</a>.</span></li>
+  <li><span class="news-date">Jul 2025</span><span class="news-text">Honored to receive the Best Presentation Award at the Graduation Thesis Defense, <a href="https://hust.edu.vn/en/">Hanoi University of Science and Technology</a>.</span></li>
+  <li><span class="news-date">Jun 2025</span><span class="news-text">One <a href="https://iccv.thecvf.com/virtual/2025/poster/1906">paper</a> accepted at <a href="https://iccv.thecvf.com/Conferences/2025/Dates">ICCV 2025</a>. Cheers!</span></li>
+  <li><span class="news-date">Apr 2025</span><span class="news-text">Two oral presentations at <a href="https://biomedicalimaging.org/2025/">ISBI 2025</a>. See you in Houston, Texas!</span></li>
+  <li><span class="news-date">Mar 2025</span><span class="news-text">Admitted to the Computer Science Ph.D. program at <a href="https://illinois.edu/">UIUC</a>. Cheers!</span></li>
+  <li><span class="news-date">Mar 2025</span><span class="news-text">One <a href="https://ieeexplore.ieee.org/document/10981240">paper</a> accepted at <a href="https://biomedicalimaging.org/2025/">ISBI 2025</a>.</span></li>
+  <li><span class="news-date">Feb 2025</span><span class="news-text">Started my internship at the <a href="https://csl.illinois.edu/">Coordinated Science Laboratory (CSL, UIUC)</a> under the supervision of <a href="https://minhdo.ece.illinois.edu/">Prof. Minh Do</a>.</span></li>
+  <li><span class="news-date">Jan 2025</span><span class="news-text">One <a href="https://ieeexplore.ieee.org/document/10980711">paper</a> accepted at <a href="https://biomedicalimaging.org/2025/">ISBI 2025</a>.</span></li>
+  <li><span class="news-date">Oct 2024</span><span class="news-text">One <a href="https://ieeexplore.ieee.org/document/10944171">paper</a> accepted at <a href="https://wacv2025.thecvf.com/">WACV 2025</a>.</span></li>
+  <li><span class="news-date">Oct 2024</span><span class="news-text">Attending <a href="https://www.asdp.ai/events/asdp-events">ASDP 2024</a>. See you in Seoul, Korea.</span></li>
+  <li><span class="news-date">Sep 2024</span><span class="news-text">One <a href="https://ieeexplore.ieee.org/document/10945262">paper</a> accepted at <a href="https://www.nca-ieee.org/2024/index.html">NCA 2024</a> for oral presentation.</span></li>
+  <li><span class="news-date">Mar 2024</span><span class="news-text">Started my research journey as a research assistant at the <a href="https://vishc.illinois.edu/">VinUni-Illinois Smart Health Center</a>.</span></li>
+</ul>
+```
+
+<h2 id="research-interests">Research Interests</h2>
+
+<p class="ri-lead">
+Duong's research interests are centered around machine learning and its applications, particularly <span class="topic-tag topic-trust">Trustworthy &amp; Efficient ML</span>, <span class="topic-tag topic-gen">Generative Modeling</span>, and <span class="topic-tag topic-health">ML for Healthcare &amp; Security</span>.
+</p>
+
+<p class="ri-body">
+His research spans (1) <strong>trustworthy machine learning</strong>, including model efficiency, robustness, and scalability; and (2) <strong>generative modeling</strong>, spanning both theoretical foundations and practical applications. He has experience building machine learning-driven solutions for <strong>healthcare imaging</strong> and <strong>agentic security</strong>.
+</p>
+
+<h2 id="publications">Selected Publications</h2>
+
+```{=html}
+<div class="showcase-item has-media" id="pub-nonparametric">
+  <a class="showcase-media" href="https://openreview.net/forum?id=sxCxIp77bM" tabindex="-1" aria-hidden="true"><img src="/images/publications/nonparametric.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Generative Modeling</span><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="showcase-title">Nonparametric Distribution Matching for Self-Supervised Whole-Slide Image Condensation</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Hang Thi Nguyen, Thanh Trung Huynh, Phi Le Nguyen, Minh N. Do</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>ICML-W 2026</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">ICML 2026 Workshop on Structured Probabilistic Inference &amp; Generative Modeling (SPIGM)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://openreview.net/forum?id=sxCxIp77bM">Paper</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-pepsy">
+  <a class="showcase-media" href="https://openreview.net/forum?id=rMqQdJJz5r" tabindex="-1" aria-hidden="true"><img src="/images/publications/pepsy.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="showcase-title">Learning Reconfigurable Representations for Multimodal Federated Learning with Missing Data</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Thanh Trung Huynh, Quoc Viet Hung Nguyen, Phi Le Nguyen</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>NeurIPS 2025</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">The Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS 2025)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://openreview.net/forum?id=rMqQdJJz5r">Paper</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-fed-prime">
+  <a class="showcase-media" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Phung_Federated_Prompt-Tuning_with_Heterogeneous_and_Incomplete_Multimodal_Client_Data_ICCV_2025_paper.pdf" tabindex="-1" aria-hidden="true"><img src="/images/publications/fed_prime.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="showcase-title">Federated Prompt-Tuning with Heterogeneous and Incomplete Multimodal Client Data</div>
+    <div class="showcase-authors">Thu Hang Phung, <strong>Duong M. Nguyen</strong>, Thanh Trung Huynh, Quoc Viet Hung Nguyen, Trong Nghia Hoang, Phi Le Nguyen</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>ICCV 2025</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">IEEE/CVF International Conference on Computer Vision (ICCV 2025)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Phung_Federated_Prompt-Tuning_with_Heterogeneous_and_Incomplete_Multimodal_Client_Data_ICCV_2025_paper.pdf">PDF</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-fddm-im">
+  <a class="showcase-media" href="https://ieeexplore.ieee.org/abstract/document/10980711" tabindex="-1" aria-hidden="true"><img src="/images/publications/fddm_im.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Generative Modeling</span><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="showcase-title">Bridging Classification and Segmentation in Osteosarcoma Assessment via Foundation and Discrete Diffusion Models</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Dac Thai Nguyen, Trung Viet Nguyen, Homi Yamada, Huy Hieu Pham, Phi Le Nguyen</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>ISBI 2025</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">IEEE 22nd International Symposium on Biomedical Imaging (ISBI 2025)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://ieeexplore.ieee.org/abstract/document/10980711">Paper</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-enaf">
+  <a class="showcase-media" href="https://openaccess.thecvf.com/content/WACV2025/papers/Nguyen_ENAF_A_Multi-Exit_Network_with_an_Adaptive_Patch_Fusion_for_WACV_2025_paper.pdf" tabindex="-1" aria-hidden="true"><img src="/images/publications/enaf.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Efficient ML</span></div>
+    <div class="showcase-title">ENAF: A Multi-Exit Network with an Adaptive Patch Fusion for Large Image Super Resolution</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Tuan Nghia Nguyen, Xuan Truong Nguyen</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>WACV 2025</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">IEEE/CVF Winter Conference on Applications of Computer Vision (WACV 2025)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://openaccess.thecvf.com/content/WACV2025/papers/Nguyen_ENAF_A_Multi-Exit_Network_with_an_Adaptive_Patch_Fusion_for_WACV_2025_paper.pdf">PDF</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-fedmac">
+  <a class="showcase-media" href="https://arxiv.org/abs/2410.03070" tabindex="-1" aria-hidden="true"><img src="/images/publications/fedmac.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="showcase-title">FedMAC: Tackling Partial-Modality Missing in Federated Learning with Cross-Modal Aggregation and Contrastive Regularization</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trung Thanh Nguyen, Huy Hieu Pham, Trong Nghia Hoang, Phi Le Nguyen, Thanh Trung Huynh</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>NCA 2024</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">22nd International Symposium on Network Computing and Applications (NCA 2024)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://arxiv.org/abs/2410.03070">arXiv</a>
+    </div>
+  </div>
+</div>
+
+<details class="more-pubs">
+<summary>Other Publications</summary>
+
+<div class="showcase-item has-media" id="pub-sema">
+  <a class="showcase-media" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10981240" tabindex="-1" aria-hidden="true"><img src="/images/publications/sema.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="showcase-title">A Semi-Supervised Learning Framework with Cross-Magnification Attention for Glioma Mitosis Classification</div>
+    <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Nguyen Dang Huy Pham, Phi Le Nguyen, Minh N. Do</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>ISBI 2025</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">IEEE 22nd International Symposium on Biomedical Imaging (ISBI 2025)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10981240">Paper</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item has-media" id="pub-fedcert">
+  <a class="showcase-media" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10945255" tabindex="-1" aria-hidden="true"><img src="/images/publications/fedcert.png" alt="" loading="lazy"></a>
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Trustworthy ML</span></div>
+    <div class="showcase-title">FedCert: Federated Accuracy Certification</div>
+    <div class="showcase-authors">Minh Hieu Nguyen, Huu Tien Nguyen, Trung Thanh Nguyen, <strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Truong Thao Nguyen, Phi Le Nguyen</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>NCA 2024</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">22nd International Symposium on Network Computing and Applications (NCA 2024)</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10945255">Paper</a>
+    </div>
+  </div>
+</div>
+
+<div class="showcase-item" id="pub-platinum-ii-complex">
+  <div class="showcase-content">
+    <div class="pub-tags"><span class="pub-tag">Chemistry</span></div>
+    <div class="showcase-title">Platinum(II) Complexes Bearing the Simplest Olefin Ligand: A New Class Potential for the Development of Anticancer Drugs</div>
+    <div class="showcase-authors">Nguyen Thi Bang Linh, Nguyen Hoang Ninh, Pham Van Thong, Tran Ngoc Dung, <strong>Nguyen Manh Duong</strong>, Le Thi Duyen, Nguyen Thi Quynh Trang, Le Thi Hong Hai, Nguyen Thi Thanh Chi</div>
+    <div class="showcase-meta">
+      <span class="showcase-venue"><strong>Polyhedron 2024</strong></span>
+    </div>
+    <div class="showcase-meta showcase-also">Polyhedron, vol. 261, 117117, 2024</div>
+    <div class="showcase-links">
+      <a class="showcase-btn" href="https://www.sciencedirect.com/science/article/pii/S0277538724002936">Paper</a>
+    </div>
+  </div>
+</div>
+</details>
+```
+
+<h2 id="experience">Experience</h2>
+
+```{=html}
+<div class="edu-list">
+  <div class="edu-item">
+    <div class="edu-degree">Research Intern, Agent Warden Team</div>
+    <div class="edu-school"><a href="https://www.dynamo.ai">Dynamo AI</a>, New York, NY</div>
+    <div class="edu-time">Summer 2026</div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-degree">Graduate Researcher, MASCOT: Manufacturing Agile and Scalable Organoid Tumor Models</div>
+    <div class="edu-school">ARPA-H Funded Project, University of Illinois Urbana-Champaign</div>
+    <div class="edu-time">2026&ndash;present</div>
+    <div class="edu-note"><a href="https://arpa-h.gov/explore-funding/awards/1631">Project page</a> &middot; <a href="https://grainger.illinois.edu/news/stories/arpa-h-tumor-models">News</a></div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-degree">Research Intern</div>
+    <div class="edu-school"><a href="https://csl.illinois.edu/">Coordinated Science Laboratory (CSL)</a>, UIUC</div>
+    <div class="edu-time">2025</div>
+    <div class="edu-note">Supervised by <a href="https://minhdo.ece.illinois.edu/">Prof. Minh N. Do</a></div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-degree">Research Assistant</div>
+    <div class="edu-school"><a href="https://vishc.illinois.edu/">VinUni-Illinois Smart Health Center</a></div>
+    <div class="edu-time">2024&ndash;2025</div>
+  </div>
+</div>
+```
+
+<h2 id="education">Education</h2>
+
+```{=html}
+<div class="edu-list">
+  <div class="edu-item">
+    <div class="edu-degree">Ph.D. in Computer Science</div>
+    <div class="edu-school">University of Illinois Urbana-Champaign</div>
+    <div class="edu-time">2025&ndash;present</div>
+    <div class="edu-note">Advised by Prof. Alexander Schwing and Prof. Zhizhen Zhao</div>
+  </div>
+  <div class="edu-item">
+    <div class="edu-degree">B.Sc. (Advanced Program)</div>
+    <div class="edu-school">Hanoi University of Science and Technology</div>
+    <div class="edu-time">Graduated 2025</div>
+    <div class="edu-note">Best Presentation Award, Graduation Thesis Defense</div>
+  </div>
+</div>
+```
+
+<h2 id="honors">Honors &amp; Service</h2>
+
+```{=html}
+<ul class="honors-list">
+  <li>Gold Reviewer Award, ICML 2026</li>
+  <li>Best Presentation Award, Graduation Thesis Defense, Hanoi University of Science and Technology, 2025</li>
+</ul>
+```
+
+```{=html}
+    </div>
+  </main>
+</div>
+
+<div class="corner-copyright">&copy; 2026 Duong M. Nguyen &middot; Design adapted from <a href="https://suihangke.github.io/">suihangke.github.io</a></div>
+```
+
+:::

@@ -1,71 +1,39 @@
 # nmduonggg.github.io
 
-Personal website of Duong M. Nguyen, built on [Academic Pages](https://github.com/academicpages/academicpages.github.io) with the single-page homepage design from [suihangke.github.io](https://github.com/suihangke/suihangke.github.io).
+Personal website of Duong M. Nguyen, built with [Quarto](https://quarto.org).
+Layout and styles follow [suihangke.github.io](https://github.com/suihangke/suihangke.github.io)
+(`style_transfer` branch).
 
 ## Editing this site
 
 | What | Where |
-|---|---|
-| Bio, research interests, experience, education, honors | `_pages/about.md` |
-| Publications (title, authors, venue, badge, tags, links, thumbnail) | `_data/publications.yml` (thumbnails in `images/publications/`) |
-| News | `_data/news.yml` (newest first, Markdown allowed) |
-| Sidebar (photo, location, email, Scholar, GitHub, LinkedIn) | `author:` block in `_config.yml` |
-| Top navigation | `_data/navigation.yml` |
-| CV | `files/CV_DuongNguyen.pdf` (`/cv/` redirects to it) |
-| Site-specific styles | `_sass/_custom.scss` (upstream homepage styles live in `assets/css/main.scss`) |
+|------|-------|
+| All homepage content (bio, news, publications, experience, education) | `index.qmd` |
+| Publication preview images | `images/publications/` (any size; scaled to fit) |
+| Profile photo / favicon | `images/prof_pic.jpg`, `images/logo.png` |
+| CV | `files/CV_DuongNguyen.pdf` (also served at `/cv/`) |
+| Colors, fonts, layout tweaks | `custom.css` |
+| Template styles (keep unchanged to make upstream updates easy) | `styles.css` |
+| Site title, metadata, old-URL redirects | `_quarto.yml`, front matter of `index.qmd` |
 
-Preview locally with `bundle install && bundle exec jekyll serve -l -H localhost`.
+To add a news item, copy one `<li>` in the News list. To add a paper, copy a
+`<div class="showcase-item ...">` block in Publications (comments at the top of
+`index.qmd` explain the details).
 
----
+## Preview locally
 
-# Academic Pages
+```bash
+quarto preview      # live preview
+quarto render       # build into docs/
+```
 
-![pages-build-deployment](https://github.com/academicpages/academicpages.github.io/actions/workflows/pages/pages-build-deployment/badge.svg)
+## Deploy
 
-Academic Pages is a Github Pages template for academic websites.
+Pushing to `main` runs `.github/workflows/publish.yml`, which renders the site
+and deploys it to GitHub Pages. One-time setup: repo **Settings -> Pages ->
+Build and deployment -> Source: GitHub Actions**.
 
-# Getting Started
+## Updating from the upstream template
 
-1. Register a GitHub account if you don't have one and confirm your e-mail (required!)
-1. Click the "Use this template" button in the top right.
-1. On the "New repository" page, enter your repository name as "[your GitHub username].github.io", which will also be your website's URL.
-1. Set site-wide configuration and add your content.
-1. Upload any files (like PDFs, .zip files, etc.) to the `files/` directory. They will appear at https://[your GitHub username].github.io/files/example.pdf.
-1. Check status by going to the repository settings, in the "GitHub pages" section
-1. (Optional) Use the Jupyter notebooks or python scripts in the `markdown_generator` folder to generate markdown files for publications and talks from a TSV file.
-
-See more info at https://academicpages.github.io/
-
-## Running Locally
-
-When you are initially working your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:
-
-1. Clone the repository and made updates as detailed above.
-1. Make sure you have ruby-dev, bundler, and nodejs installed
-    
-    On most Linux distribution and [Windows Subsystem Linux](https://learn.microsoft.com/en-us/windows/wsl/about) the command is:
-    ```bash
-    sudo apt install ruby-dev ruby-bundler nodejs
-    ```
-    On MacOS the commands are:
-    ```bash
-    brew install ruby
-    brew install node
-    gem install bundler
-    ```
-1. Run `bundle install` to install ruby dependencies. If you get errors, delete Gemfile.lock and try again.
-1. Run `jekyll serve -l -H localhost` to generate the HTML and serve it from `localhost:4000` the local server will automatically rebuild and refresh the pages on change.
-
-If you are running on Linux it may be necessary to install some additional dependencies prior to being able to run locally: `sudo apt install build-essential gcc make`
-
-# Maintenance
-
-Bug reports and feature requests to the template should be [submitted via GitHub](https://github.com/academicpages/academicpages.github.io/issues/new/choose). For questions concerning how to style the template, please feel free to start a [new discussion on GitHub](https://github.com/academicpages/academicpages.github.io/discussions).
-
-This repository was forked (then detached) by [Stuart Geiger](https://github.com/staeiou) from the [Minimal Mistakes Jekyll Theme](https://mmistakes.github.io/minimal-mistakes/), which is © 2016 Michael Rose and released under the MIT License (see LICENSE.md). It is currently being maintained by [Robert Zupko](https://github.com/rjzupkoii) and additional maintainers would be welcomed.
-
-## Bugfixes and enhancements
-
-If you have bugfixes and enhancements that you would like to submit as a pull request, you will need to [fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) this repository as opposed to using it as a template. This will also allow you to [synchronize your copy](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork) of template to your fork as well.
-
-Unfortunately, one logistical issue with a template theme like Academic Pages that makes it a little tricky to get bug fixes and updates to the core theme. If you use this template and customize it, you will probably get merge conflicts if you attempt to synchronize. If you want to save your various .yml configuration files and markdown files, you can delete the repository and fork it again. Or you can manually patch.
+`styles.css` is a verbatim copy of the upstream file, so new upstream styles can
+be copied over it directly; site-specific overrides stay in `custom.css`.
