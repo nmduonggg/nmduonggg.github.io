@@ -21,6 +21,8 @@ aliases:
     - preview image goes in images/publications/ (any size; it is scaled to fit)
     - drop "has-media" and the <a class="showcase-media"> line if there is no image
     - move it inside <details class="more-pubs"> to list it under "Other Publications"
+    - tag colors: add field-trust / field-gen / field-health to a pub-tag
+      (same colors as the Research Interests chips; no class = grey)
 -->
 
 ::: {.site-shell}
@@ -148,7 +150,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-nonparametric">
   <a class="showcase-media" href="https://openreview.net/forum?id=sxCxIp77bM" tabindex="-1" aria-hidden="true"><img src="/images/publications/nonparametric.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Generative Modeling</span><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="pub-tags"><span class="pub-tag field-gen">Generative Modeling</span><span class="pub-tag field-health">ML for Healthcare</span></div>
     <div class="showcase-title">Nonparametric Distribution Matching for Self-Supervised Whole-Slide Image Condensation</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Hang Thi Nguyen, Thanh Trung Huynh, Phi Le Nguyen, Minh N. Do</div>
     <div class="showcase-meta">
@@ -164,7 +166,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-pepsy">
   <a class="showcase-media" href="https://openreview.net/forum?id=rMqQdJJz5r" tabindex="-1" aria-hidden="true"><img src="/images/publications/pepsy.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="pub-tags"><span class="pub-tag field-trust">Multimodal Federated Learning</span></div>
     <div class="showcase-title">Learning Reconfigurable Representations for Multimodal Federated Learning with Missing Data</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Thanh Trung Huynh, Quoc Viet Hung Nguyen, Phi Le Nguyen</div>
     <div class="showcase-meta">
@@ -180,7 +182,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-fed-prime">
   <a class="showcase-media" href="https://openaccess.thecvf.com/content/ICCV2025/papers/Phung_Federated_Prompt-Tuning_with_Heterogeneous_and_Incomplete_Multimodal_Client_Data_ICCV_2025_paper.pdf" tabindex="-1" aria-hidden="true"><img src="/images/publications/fed_prime.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="pub-tags"><span class="pub-tag field-trust">Multimodal Federated Learning</span></div>
     <div class="showcase-title">Federated Prompt-Tuning with Heterogeneous and Incomplete Multimodal Client Data</div>
     <div class="showcase-authors">Thu Hang Phung, <strong>Duong M. Nguyen</strong>, Thanh Trung Huynh, Quoc Viet Hung Nguyen, Trong Nghia Hoang, Phi Le Nguyen</div>
     <div class="showcase-meta">
@@ -196,7 +198,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-fddm-im">
   <a class="showcase-media" href="https://ieeexplore.ieee.org/abstract/document/10980711" tabindex="-1" aria-hidden="true"><img src="/images/publications/fddm_im.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Generative Modeling</span><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="pub-tags"><span class="pub-tag field-gen">Generative Modeling</span><span class="pub-tag field-health">ML for Healthcare</span></div>
     <div class="showcase-title">Bridging Classification and Segmentation in Osteosarcoma Assessment via Foundation and Discrete Diffusion Models</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Dac Thai Nguyen, Trung Viet Nguyen, Homi Yamada, Huy Hieu Pham, Phi Le Nguyen</div>
     <div class="showcase-meta">
@@ -212,7 +214,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-enaf">
   <a class="showcase-media" href="https://openaccess.thecvf.com/content/WACV2025/papers/Nguyen_ENAF_A_Multi-Exit_Network_with_an_Adaptive_Patch_Fusion_for_WACV_2025_paper.pdf" tabindex="-1" aria-hidden="true"><img src="/images/publications/enaf.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Efficient ML</span></div>
+    <div class="pub-tags"><span class="pub-tag field-trust">Efficient ML</span></div>
     <div class="showcase-title">ENAF: A Multi-Exit Network with an Adaptive Patch Fusion for Large Image Super Resolution</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Tuan Nghia Nguyen, Xuan Truong Nguyen</div>
     <div class="showcase-meta">
@@ -228,7 +230,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-fedmac">
   <a class="showcase-media" href="https://arxiv.org/abs/2410.03070" tabindex="-1" aria-hidden="true"><img src="/images/publications/fedmac.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Multimodal Federated Learning</span></div>
+    <div class="pub-tags"><span class="pub-tag field-trust">Multimodal Federated Learning</span></div>
     <div class="showcase-title">FedMAC: Tackling Partial-Modality Missing in Federated Learning with Cross-Modal Aggregation and Contrastive Regularization</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Trung Thanh Nguyen, Huy Hieu Pham, Trong Nghia Hoang, Phi Le Nguyen, Thanh Trung Huynh</div>
     <div class="showcase-meta">
@@ -247,7 +249,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-sema">
   <a class="showcase-media" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10981240" tabindex="-1" aria-hidden="true"><img src="/images/publications/sema.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">ML for Healthcare</span></div>
+    <div class="pub-tags"><span class="pub-tag field-health">ML for Healthcare</span></div>
     <div class="showcase-title">A Semi-Supervised Learning Framework with Cross-Magnification Attention for Glioma Mitosis Classification</div>
     <div class="showcase-authors"><strong>Duong M. Nguyen</strong>, Nguyen Dang Huy Pham, Phi Le Nguyen, Minh N. Do</div>
     <div class="showcase-meta">
@@ -263,7 +265,7 @@ His research spans (1) <strong>trustworthy machine learning</strong>, including 
 <div class="showcase-item has-media" id="pub-fedcert">
   <a class="showcase-media" href="https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=10945255" tabindex="-1" aria-hidden="true"><img src="/images/publications/fedcert.png" alt="" loading="lazy"></a>
   <div class="showcase-content">
-    <div class="pub-tags"><span class="pub-tag">Trustworthy ML</span></div>
+    <div class="pub-tags"><span class="pub-tag field-trust">Trustworthy ML</span></div>
     <div class="showcase-title">FedCert: Federated Accuracy Certification</div>
     <div class="showcase-authors">Minh Hieu Nguyen, Huu Tien Nguyen, Trung Thanh Nguyen, <strong>Duong M. Nguyen</strong>, Trong Nghia Hoang, Truong Thao Nguyen, Phi Le Nguyen</div>
     <div class="showcase-meta">
